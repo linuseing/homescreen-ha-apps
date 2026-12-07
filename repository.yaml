@@ -1,0 +1,4 @@
+# The app repository Home Assistant subscribes to (App-Store → Repositories). publish.sh copies
+# this file and homescreen_hub/ into the owner's checkout of the public repository; nothing else
+# of the monorepo goes there.
+name: Homescreen

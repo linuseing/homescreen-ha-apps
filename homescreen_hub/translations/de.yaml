@@ -1,0 +1,58 @@
+configuration:
+  log_level:
+    name: Log-Stufe
+    description: Wie ausführlich der Hub ins Log schreibt. Standard ist info.
+  photos_dir:
+    name: Fotoordner
+    description: >-
+      Ordner mit den Fotos für den Ruhebildschirm (.jpg, .jpeg, .png, .webp, auch in Unterordnern).
+      Standard ist /media/homescreen, der Ordner homescreen im Medienordner von Home Assistant.
+      Fehlt er, zeigen die Panels keine Fotos.
+  admin_token:
+    name: Admin-Token
+    description: >-
+      Schützt die Web-App und die interne API im LAN (Port 8420). Über die Seitenleiste von Home
+      Assistant braucht die Web-App ihn nicht. Ohne ihn ist die interne API im LAN offen.
+  bridge_token:
+    name: Brücken-Token
+    description: >-
+      Token der HA-Brücke. Hier gesetzt, ist er in der Web-App gesperrt. Leer lassen, um ihn dort zu
+      erzeugen.
+  panel_ha_url:
+    name: Home Assistant für die Panels (Adresse)
+    description: >-
+      Adresse, unter der die Panels Home Assistant erreichen, etwa http://homeassistant.local:8123.
+      Hier gesetzt, ist sie in der Web-App gesperrt. Leer lassen, um sie dort zu pflegen.
+  panel_ha_token:
+    name: Home Assistant für die Panels (Token)
+    description: >-
+      Langlebiger Zugriffstoken, den die Panels für Home Assistant bekommen. Hier gesetzt, ist er in
+      der Web-App gesperrt. Leer lassen, um ihn dort zu pflegen.
+  photo_interval_s:
+    name: Fotowechsel (Sekunden)
+    description: Wie lange ein Foto bleibt. Standard 300.
+  mdns:
+    name: mDNS
+    description: Kündigt den Hub im LAN an, damit die Panels ihn finden. Standard an.
+  mdns_name:
+    name: mDNS-Name
+    description: Name der Ankündigung. Standard homescreen.
+  cache_max_mb:
+    name: Bild-Cache (MB)
+    description: Größe, ab der der Hub alte Bilder aus dem Cache räumt. Standard 1024.
+  cache_max_age_days:
+    name: Bild-Cache (Tage)
+    description: Bilder, die so lange niemand abgerufen hat, räumt der Hub weg. Standard 30.
+  allowed_hosts:
+    name: Weitere Hostnamen
+    description: >-
+      Komma-Liste weiterer Namen, unter denen der Hub im LAN aufgerufen wird (ohne Port). LAN-Namen
+      wie IP-Adressen und Namen auf .local gelten immer.
+  mealie_url:
+    name: Mealie (Adresse)
+    description: Basis-Adresse von Mealie. Nur zusammen mit dem Mealie-Token.
+  mealie_token:
+    name: Mealie (Token)
+    description: API-Token aus Mealie. Nur zusammen mit der Mealie-Adresse.
+network:
+  8420/tcp: Panels, Web-App und HA-Brücke (nur im LAN)

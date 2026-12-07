@@ -1,0 +1,65 @@
+# The hub as a Home Assistant app (docs/betrieb/hub-als-ha-app.md). The image comes from GHCR
+# (deploy/ha-app/publish.sh); `version` is stamped there and is also the image tag:
+# <hub version>.<number of commits>, so that Home Assistant orders them.
+# `namespace` in `image` is a placeholder for the owner's GitHub user or organisation:
+# publish.sh refuses to run while it is there.
+name: Homescreen Hub
+version: "0.1.0.585"
+slug: homescreen_hub
+description: "Hub für die Homescreen-Wandpanels: Web-App, Panels, Dashboards und Firmware-Updates"
+arch:
+  - aarch64
+image: ghcr.io/linuseing/{arch}-homescreen-hub
+startup: application
+boot: auto
+stage: experimental
+# The entrypoint execs the hub as PID 1 (no init), and the hub needs up to 8 s to shut down.
+init: false
+timeout: 20
+# mDNS and port 8420 for the panels in the LAN.
+host_network: true
+homeassistant_api: true
+ports:
+  8420/tcp: 8420
+ports_description:
+  8420/tcp: Panels, Web-App und HA-Brücke (nur im LAN)
+watchdog: http://[HOST]:[PORT:8420]/healthz
+# The web app in Home Assistant's sidebar, for admins only. The hub serves the ingress gateway on a
+# listener of its own, bound to the hassio network only (HUB_INGRESS_*). No ingress_stream: the
+# Supervisor then sends a POST without a body chunked, and the hub answers such a POST (unpair,
+# undo, …) with 415. It reads bodies whole instead, up to 16 MiB; a firmware image fits its 6 MB
+# OTA slot.
+ingress: true
+ingress_port: 8422
+panel_title: Homescreen
+panel_icon: mdi:tablet-dashboard
+panel_admin: true
+environment:
+  HUB_INGRESS_PORT: "8422"
+  HUB_INGRESS_HOST: 172.30.32.1
+# Cold: Home Assistant stops the hub for the app's backup, so hub.db is consistent. cache/ is
+# rebuilt by the hub.
+backup: cold
+backup_exclude:
+  - cache
+map:
+  - type: media
+    read_only: true
+options:
+  log_level: info
+  photos_dir: /media/homescreen
+schema:
+  log_level: list(fatal|error|warn|info|debug|trace|silent)
+  photos_dir: str
+  admin_token: password?
+  bridge_token: password?
+  panel_ha_url: url?
+  panel_ha_token: password?
+  photo_interval_s: int(1,86400)?
+  mdns: bool?
+  mdns_name: str(1,63)?
+  cache_max_mb: int(16,102400)?
+  cache_max_age_days: int(1,3650)?
+  allowed_hosts: str?
+  mealie_url: url?
+  mealie_token: password?
